@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { portfolioData } from "./data/portfolio";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import { CookieConsent } from "./components/cookie-consent";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 {children}
                 <Analytics />
             </body>
-            <CookieConsent gaId={gaId} />
+            {gaId && <GoogleAnalytics gaId={gaId} />}
         </html>
     );
 }
