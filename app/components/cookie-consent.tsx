@@ -48,18 +48,19 @@ export function CookieConsent({ gaId }: { gaId?: string }) {
         <>
             {consent === "granted" && <GoogleAnalytics gaId={gaId} />}
             {consent === null && (
-                <div className="cookie-banner" role="dialog" aria-label="Consentimento de cookies">
-                    <p>
-                        Este site usa cookies do Google Analytics para perceber de onde vêm os visitantes.
-                        Aceitas?
-                    </p>
-                    <div className="cookie-banner-actions">
-                        <button type="button" onClick={() => saveConsent("denied")}>
-                            Recusar
-                        </button>
-                        <button type="button" className="cookie-banner-accept" onClick={() => saveConsent("granted")}>
-                            Aceitar
-                        </button>
+                <div className="cookie-overlay">
+                    <div className="cookie-banner" role="dialog" aria-modal="true" aria-label="Consentimento de cookies">
+                        <p>
+                            Este site utiliza cookies próprios e de terceiros para garantir o seu bom funcionamento e analisar o tráfego
+                        </p>
+                        <div className="cookie-banner-actions">
+                            <button type="button" onClick={() => saveConsent("denied")}>
+                                Recusar
+                            </button>
+                            <button type="button" className="cookie-banner-accept" onClick={() => saveConsent("granted")}>
+                                Aceitar
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
