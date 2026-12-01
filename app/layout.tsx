@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { portfolioData } from "./data/portfolio";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { CookieConsent } from "./components/cookie-consent";
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://9duarte.dev"),
@@ -49,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 {children}
                 <Analytics />
             </body>
+            <CookieConsent gaId={gaId} />
         </html>
     );
 }

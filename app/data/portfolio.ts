@@ -121,7 +121,7 @@ export const portfolioData = {
     contactLinks: [
         {
             label: "Email",
-            url: "mailto:duarte09luciano@gmail.com",
+            url: "mailto:duarte09marques@gmail.com",
             icon: "email"
         },
         {
